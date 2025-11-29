@@ -1,0 +1,114 @@
+<div class="dashboard-wrapper">
+  <header class="dashboard-header">
+    <h2 class="dashboard-title">Dashboard Overview</h2>
+    <!-- <div class="dashboard-date">{{ today | date:'dd MMM, yyyy' }}</div> -->
+    <div class="dashboard-search">
+      <input type="text" placeholder="Search sales operations" />
+      <div class="dashboard-user">
+        <span class="avatar">R</span>
+        <span class="user-info">
+          <span class="name">Rakitbul</span>
+          <span class="role">Sales Administrator</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <section class="dashboard-main">
+    <div class="dashboard-row">
+      <div class="dashboard-card dashboard-sales-overview">
+        <h3>Sales Overview</h3>
+        <div class="dashboard-chart">
+          <!-- Chart placeholder -->
+          <div class="chart-placeholder">[Chart]</div>
+        </div>
+        <div class="dashboard-periods">
+          <button>12 Months</button>
+          <button>30 days</button>
+          <button>7 days</button>
+          <button>24 hours</button>
+        </div>
+      </div>
+      <div class="dashboard-card dashboard-totals">
+        <div class="dashboard-total">
+          <div class="total-label">Total Sales</div>
+          <div class="total-value">$936</div>
+        </div>
+        <div class="dashboard-total">
+          <div class="total-label">Total Purchases</div>
+          <div class="total-value">$67,789</div>
+        </div>
+        <div class="dashboard-total">
+          <div class="total-label">Sales Return</div>
+          <div class="total-value">123</div>
+        </div>
+        <div class="dashboard-total">
+          <div class="total-label">Purchases Returns</div>
+          <div class="total-value">225</div>
+        </div>
+      </div>
+    </div>
+    <div class="dashboard-row">
+      <div class="dashboard-card dashboard-top-products">
+        <h3>Top Selling Products</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Product Name</th>
+              <th>Total Sold</th>
+              <th>Total Revenue</th>
+              <th>Store</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Zen Vibe</td>
+              <td>3542</td>
+              <td>$658.18</td>
+              <td>Moto Market</td>
+            </tr>
+            <tr>
+              <td>Pixel Perfume</td>
+              <td>3542</td>
+              <td>$658.18</td>
+              <td>Super Shop</td>
+            </tr>
+            <tr>
+              <td>Apollo Grip</td>
+              <td>3542</td>
+              <td>$658.18</td>
+              <td>Poly Shop</td>
+            </tr>
+            <tr>
+              <td>Pure Zest</td>
+              <td>3542</td>
+              <td>$658.18</td>
+              <td>Amason</td>
+            </tr>
+            <tr>
+              <td>Pulse Beaut</td>
+              <td>3542</td>
+              <td>$658.18</td>
+              <td>Ebay</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="dashboard-card dashboard-purchase-sales">
+        <h3>Sales & Purchase Of This Week</h3>
+        <div class="dashboard-pie-charts">
+          <div class="pie-chart">
+            <div class="pie-label">Total Sales</div>
+            <div class="pie-value">$12,354</div>
+            <div class="pie-legend">Town City, Down Town, Airports</div>
+          </div>
+          <div class="pie-chart">
+            <div class="pie-label">Total Purchases</div>
+            <div class="pie-value">$32,654</div>
+            <div class="pie-legend">Town City, Down Town, Airports</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

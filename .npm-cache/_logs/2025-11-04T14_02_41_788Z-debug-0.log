@@ -1,0 +1,22 @@
+0 verbose cli /Users/nguyenvantai/.nvm/versions/node/v24.11.0/bin/node /Users/nguyenvantai/.nvm/versions/node/v24.11.0/lib/node_modules/npm/bin/npm-cli.js
+1 info using npm@11.6.1
+2 info using node@v24.11.0
+3 silly config load:file:/Users/nguyenvantai/.nvm/versions/node/v24.11.0/lib/node_modules/npm/npmrc
+4 silly config load:file:/Users/nguyenvantai/Documents/cafeteria-management/.npmrc
+5 silly config load:file:/Users/nguyenvantai/.npmrc
+6 silly config load:file:/Users/nguyenvantai/.nvm/versions/node/v24.11.0/etc/npmrc
+7 verbose title npm exec @angular/cli@latest new cafe-frontend --directory . --skip-git --package-manager npm --routing --style scss --standalone=false
+8 verbose argv "exec" "--yes" "--" "@angular/cli@latest" "new" "cafe-frontend" "--directory" "." "--skip-git" "--package-manager" "npm" "--routing" "--style" "scss" "--standalone=false"
+9 verbose logfile logs-max:10 dir:/Users/nguyenvantai/Documents/cafeteria-management/.npm-cache/_logs/2025-11-04T14_02_41_788Z-
+10 verbose logfile /Users/nguyenvantai/Documents/cafeteria-management/.npm-cache/_logs/2025-11-04T14_02_41_788Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+13 http fetch GET 200 https://registry.npmjs.org/@angular%2fcli 343ms (cache revalidated)
+14 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+15 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+16 verbose cwd /Users/nguyenvantai/Documents/cafeteria-management
+17 verbose os Darwin 24.6.0
+18 verbose node v24.11.0
+19 verbose npm  v11.6.1
+20 verbose exit 0
+21 info ok

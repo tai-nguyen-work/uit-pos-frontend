@@ -1,0 +1,197 @@
+<div class="app-shell">
+  <aside class="side-nav">
+    <div class="side-header">
+      <div class="logo-circle">☕</div>
+      <div class="side-brand">
+        <div class="name">UIT Coffee</div>
+        <div class="sub">Management</div>
+      </div>
+    </div>
+
+    <nav class="side-menu">
+      <button class="item" [ngClass]="{active: currentRoute() === '/dashboard'}" [routerLink]="'/dashboard'">
+        <span class="icon">📊</span>
+        <span>Tổng quan</span>
+      </button>
+      <button class="item" [ngClass]="{active: currentRoute() === '/customer/sale'}" [routerLink]="'/customer/sale'">
+        <span class="icon">🧾</span>
+        <span>Quản lý bán hàng</span>
+      </button>
+      <button class="item" [ngClass]="{active: currentRoute() === '/products'}" [routerLink]="'/products'">
+        <span class="icon">📋</span>
+        <span>Quản lý sản phẩm</span>
+      </button>
+      <button class="item" [ngClass]="{active: currentRoute() === '/ingredients'}" [routerLink]="'/ingredients'">
+        <span class="icon">🥤</span>
+        <span>Quản lý nguyên liệu</span>
+      </button>
+      <button class="item" [ngClass]="{active: currentRoute() === '/transactions'}" [routerLink]="'/transactions'">
+        <span class="icon">💳</span>
+        <span>Quản lý giao dịch</span>
+      </button>
+      <button class="item" [ngClass]="{active: currentRoute() === '/customers'}" [routerLink]="'/customers'">
+        <span class="icon">👤</span>
+        <span>Quản lý khách hàng</span>
+      </button>
+      <button class="item" [ngClass]="{active: currentRoute() === '/suppliers'}" [routerLink]="'/suppliers'">
+        <span class="icon">🏭</span>
+        <span>Quản lý nhà cung cấp</span>
+      </button>
+      <button class="item" [ngClass]="{active: currentRoute() === '/staff'}" [routerLink]="'/staff'">
+        <span class="icon">🧑‍🍳</span>
+        <span>Quản lý nhân viên</span>
+      </button>
+      <button class="item" [ngClass]="{active: currentRoute() === '/settings'}" [routerLink]="'/settings'">
+        <span class="icon">⚙️</span>
+        <span>Cài đặt</span>
+      </button>
+    </nav>
+
+    <div class="side-user">
+      <div class="avatar">AD</div>
+      <div class="info">
+        <div class="name">Administrator</div>
+        <div class="role">Quản lý</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <section class="app-content">
+      <router-outlet />
+    </section>
+
+    @if (showTicketPanel()) {
+      <aside class="ticket-panel">
+        <header class="ticket-header">
+          <div>
+            <div class="ticket-title">Đơn hàng</div>
+            <div class="ticket-sub">{{ selectedTable()?.name }}</div>
+          </div>
+          <div class="ticket-code">#ORD-1002025</div>
+        </header>
+
+      <section class="ticket-lines">
+        @if (!hasItems()) {
+          <div class="ticket-empty">
+            <div class="empty-icon">🛒</div>
+            <div class="empty-text">Chưa có món nào</div>
+          </div>
+        } @else {
+          @for (ci of cartItems(); track ci.id) {
+            <div class="ticket-line">
+              <div class="info">
+                <div class="name">{{ ci.name }}</div>
+                <div class="price">
+                  {{ ci.price | currency : 'VND' : 'symbol' : '1.0-0' }}
+                </div>
+              </div>
+              <div class="qty-price">
+                <span>x{{ ci.qty }}</span>
+                <span class="line-total">
+                  {{
+                    (ci.price * ci.qty) | currency : 'VND' : 'symbol' : '1.0-0'
+                  }}
+                </span>
+              </div>
+            </div>
+          }
+        }
+      </section>
+
+      <footer class="ticket-footer">
+        <div class="ticket-summary">
+          <div class="row">
+            <span>Tạm tính</span>
+            <span>{{
+              cartSubtotal() | currency : 'VND' : 'symbol' : '1.0-0'
+            }}</span>
+          </div>
+          <div class="row">
+            <span>Thuế (8%)</span>
+            <span>{{
+              cartTax() | currency : 'VND' : 'symbol' : '1.0-0'
+            }}</span>
+          </div>
+          <div class="row total">
+            <span>Tổng cộng</span>
+            <span>{{
+              cartGrandTotal() | currency : 'VND' : 'symbol' : '1.0-0'
+            }}</span>
+          </div>
+        </div>
+        <div class="ticket-actions">
+          <button
+            type="button"
+            class="btn-outline"
+            (click)="clearCart()"
+            [disabled]="!hasItems()"
+          >
+            Báo Bếp
+          </button>
+          <button
+            type="button"
+            class="btn-primary"
+            (click)="openCheckout()"
+            [disabled]="!hasItems()"
+          >
+            Thanh Toán
+          </button>
+        </div>
+      </footer>
+      </aside>
+    }
+  </main>
+
+  @if (isCheckoutOpen()) {
+    <div class="checkout-backdrop" (click)="closeCheckout()">
+      <div class="checkout-modal elevated" (click)="$event.stopPropagation()">
+        <h3>Thanh toán</h3>
+        <p class="amount">
+          Số tiền:
+          <strong>
+            {{ cartTotal() | currency : 'VND' : 'symbol' : '1.0-0' }}
+          </strong>
+        </p>
+
+        <div class="payment-methods">
+          <button
+            type="button"
+            class="pill"
+            [ngClass]="{ selected: selectedPayment() === 'cash' }"
+            (click)="selectPayment('cash')"
+          >
+            💵 Tiền mặt
+          </button>
+          <button
+            type="button"
+            class="pill"
+            [ngClass]="{ selected: selectedPayment() === 'card' }"
+            (click)="selectPayment('card')"
+          >
+            💳 Thẻ
+          </button>
+        </div>
+
+        <div class="checkout-actions">
+          <button type="button" class="btn-ghost" (click)="closeCheckout()">
+            Hủy
+          </button>
+          <button
+            type="button"
+            class="btn-pay"
+            (click)="confirmCheckout()"
+          >
+            Xác nhận
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (showToast()) {
+    <div class="toast toast-success">
+      {{ toastMessage() }}
+    </div>
+  }
+</div>

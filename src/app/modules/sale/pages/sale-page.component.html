@@ -1,0 +1,93 @@
+<div class="customer-screen">
+  <header class="screen-header">
+    <nav class="table-tabs">
+      @for (t of tables; track t.name) {
+        <button
+          type="button"
+          class="table-pill"
+          [ngClass]="{
+            active: isTableActive(t.name),
+            busy: t.status === 'busy',
+            free: t.status === 'free'
+          }"
+          (click)="selectTable(t)"
+        >
+          <span class="name">{{ t.name }}</span>
+          <span class="status">{{
+            t.status === 'busy' ? 'Có khách' : 'Trống'
+          }}</span>
+        </button>
+      }
+    </nav>
+
+    <div class="screen-filters">
+      <nav class="category-pills">
+        @for (c of categories; track c.key) {
+          <button
+            type="button"
+            class="pill"
+            [ngClass]="{ active: c.key === activeCategory() }"
+            (click)="setCategory(c.key)"
+          >
+            {{ c.label }}
+          </button>
+        }
+      </nav>
+      <div class="search-box">
+        <input
+          type="text"
+          placeholder="Tìm món..."
+          class="w-full rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400"
+        />
+      </div>
+    </div>
+  </header>
+
+  <section class="product-grid">
+    @for (item of filteredItems(); track item.id) {
+      <button
+        type="button"
+        class="product-tile elevated"
+        [ngClass]="item.category"
+        (click)="addToCart(item)"
+      >
+        @if (item.imageUrl) {
+          <img
+            [src]="item.imageUrl"
+            alt="{{ item.name }}"
+            class="thumb"
+          />
+        }
+
+        <div class="tile-body">
+          <div class="name">{{ item.name }}</div>
+          <div class="price">
+            {{ item.price | currency : 'VND' : 'symbol' : '1.0-0' }}
+          </div>
+        </div>
+
+        <div class="tile-footer">
+          <div class="qty-badge" [class.empty]="getQty(item.id) === 0">
+            {{ getQty(item.id) }}
+          </div>
+          <div class="qty-controls">
+            <button
+              type="button"
+              (click)="$event.stopPropagation(); removeFromCart(item)"
+            >
+              -
+            </button>
+            <button
+              type="button"
+              (click)="$event.stopPropagation(); addToCart(item)"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <span class="ripple"></span>
+      </button>
+    }
+  </section>
+</div>

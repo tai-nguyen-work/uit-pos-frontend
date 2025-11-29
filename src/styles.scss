@@ -1,0 +1,58 @@
+@use "tailwindcss";
+/* Global theme: green gradient background and elevated UI elements */
+
+:root {
+  --bg-start: #0f9b0f; /* green */
+  --bg-end: #000000;   /* dark for depth */
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --text-primary: #0d2410;
+  --text-inverse: #ffffff;
+  --accent: #12c064;
+  --accent-dark: #0ea257;
+  --border: rgba(13, 36, 16, 0.12);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: linear-gradient(160deg, var(--bg-start) 0%, #1e7f1e 35%, #145214 70%, var(--bg-end) 100%);
+  color: var(--text-inverse);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Generic elevated surfaces */
+.elevated, .card, .panel, .cart {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 12px;
+}
+
+/* Buttons */
+button, .btn {
+  background: var(--accent);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: transform 0.05s ease, filter 0.2s ease, background 0.2s ease;
+}
+button:hover, .btn:hover { filter: brightness(1.05); }
+button:active, .btn:active { transform: translateY(1px); background: var(--accent-dark); }
+
+/* Links in top nav */
+a[routerLink] {
+  color: var(--text-inverse);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+a[routerLink]:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* Utility spacing fix for Angular starter container */
+.main { background: transparent !important; }
